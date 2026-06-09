@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bcq7lpklt8561"]
+
+[ext_resource type="Script" uid="uid://d0txiptcvclcj" path="res://main.gd" id="1_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+size = Vector2(33, 31)
+
+[node name="Main" type="Node2D" unique_id=291759215]
+script = ExtResource("1_h2yge")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=204813532]
+
+[node name="ColorRect" type="ColorRect" parent="Player" unique_id=332530404]
+offset_right = 32.0
+offset_bottom = 32.0
+color = Color(1, 0.03137255, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/ColorRect" unique_id=1631749460]
+position = Vector2(15.5, 16.5)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="Timer" type="Timer" parent="Player/ColorRect/CollisionShape2D" unique_id=272758040]
+wait_time = 0.15
+autostart = true
+
+[connection signal="timeout" from="Player/ColorRect/CollisionShape2D/Timer" to="Player" method="_on_timer_timeout"]

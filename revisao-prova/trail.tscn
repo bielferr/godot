@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bekwrg51t8tq1"]
+
+[ext_resource type="Script" uid="uid://b5gbwoe3rcd0q" path="res://trail.gd" id="1_xjhlx"]
+
+[node name="Trail" type="Node2D" unique_id=1226655444]
+script = ExtResource("1_xjhlx")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=269804208]
+offset_right = 32.0
+offset_bottom = 32.0
+color = Color(1, 0.40784314, 1, 1)
